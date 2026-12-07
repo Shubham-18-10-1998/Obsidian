@@ -166,6 +166,9 @@ Problem here is that if the graph is sparsely connected, then a lot of space is 
 - [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/)
 	- Concepts : #DFS #HierholzerAlgorithm #Graphs 
 	- Approach : So initially you create anode class that has an index to iterate through the destinations from current node. This makes them get used only once.  Also we then sort the destinations for each node to get them lexicographically sorted. Then we do a DFS on the graph using a stack and append the node only when its index is equal to its destinations.size cause in post order this means it children have been explored and the parent can be explored. Thus we get our answer in the reverse order and we have to reverse this array to get the correct answer.
+	- Learnings : 
+		- To reverse the list in place we use Collections.reverse(result);
+		- To sort he value of destination list of nodes we use : dest.sort(Comparator.comparing((Node node) -> node.val));
 	- Status : Partially Solved
 
 

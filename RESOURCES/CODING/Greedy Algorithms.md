@@ -32,7 +32,10 @@
 	- Status : Unsolved
 - [Jump Game II](https://leetcode.com/problems/jump-game-ii/)
 	- Initial Approach : Use a stepCount and maxReach to see where we can reach. However this leads to wrong step-count and optimisation as for each step we need the minimum steps needed to reach there.
-	- Approach : Use dp[] to keep track of min steps needed to reach a particular index. and ultimately return dp[n-1].
+	- Approach : 
+		- Use dp[] to keep track of min steps needed to reach a particular index. and ultimately return dp[n-1].
+		- We use the dp to update the cost only for indeices that are greater than prevMaxIndex and <= curMaxIndex. this updates every value only once. and we return as soon as curMaxIndex >= n-1.
+		- Or instead of array i can use two variables, curCostEnd and nextCostEnd. We update the nextCostEnd for the currentIndex. then we see if from currentIndex we are avle to reach end then we return cost+1. finally we check if i = curCostEnd, then curCostEnd becomes nextCostEnd.
 	- Learnings : 
 		- Since all possibilities needed we need to use dp.
 	- Status : Solved.
@@ -45,6 +48,31 @@
 	- Approach : 
 		- First we see if cost1 + cost2 is greater than cost both, then accordingly we use costBoth or individual costs for the min items requirement among the two. Then we reduce the needs by the amount already supplied.
 		- Then for the subsequent needs, we use the logic of having minimum of costBoth or individual cost times the item.
+	- Status : Solved
+- [Lemonade Change](https://leetcode.com/problems/lemonade-change/)
+	- Concepts : #Greedy 
+	- Approach : We use a counter for 5 and 10 respectively to keep track of how many notes we have of that denomination. Then for each payment we first increase the counter of that bill for 5 and 10. As we cant pay change with 20, we don't need to keep a counter of that. At any instance if change is not possible we return false, or else if whole array is traversed we return true.
+	- Learnings:
+		- Variable names cant start with numbers.
+		- Also for 20 change remember the edge case that instead of 5 and 10, we can also use 2 5 notes as fallback to provide change.
+	- Status : Solved
+- [Fractional Knapsack](https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1)
+	- Concepts : #Greedy 
+	- Approach : We use a maxHeap to keep the values based on their unitary value, and we keep popping the values . The heap contains total weight and unitCost, where it sorted based on unitCost. Thus we pop the value, add the total money seeing if available weight is less than cur weight cause then its remaining weight into unit cost or else current weight into unit cost. 
+	- Learnings : 
+		- MaxHeap uses offer or add, while map uses put.
+	- Status : Solved
+- [Activity Selection](https://www.geeksforgeeks.org/problems/activity-selection-1587115620/1)
+	- Concepts: #Greedy 
+	- Approach : We maintain a minHeap of Interval(start[i], end[i]), which is sorted by start[i] and then in case of ties, sorted by interval Length (end[i] - start[i]). This helps us procure them, and when we encounter a meeting with an earlier ending time, we replace current with this one as this leaves more room for future activities. However if we get a cur with. starting > cur.end(), then we increase counter, and make this the current.
+	- Learnings : 
+		- Interval::start is method reference, however if we want to compare the difference or some operation, we have to use the lamda version of Interval x -> x.end() - x.start()
+	- Status : Solved
+- [Insert Interval](https://leetcode.com/problems/insert-interval/)
+	- Concepts : #Greedy 
+	- Approach : We create a new array, and then add values to it if there is no overlap, and if there is overlap, then for the first overLap, we update mergeInterval start to be min of newInterval[0] and intervals[i][0], and then while the current end >= to intervals[i][0], and i < n we keep making the mergeInterval[1] = Math.max(mergeInterval[1], intervals[i][1]). There are also edge cases if there are no overlaps, then we add the newInterval accordingly in the middle where the end is smaller than the start. and update a boolean so we don't keep adding it again and again. Then there is also the case if the newIntervals wasn't added till the end of traversal of intervals, then we just add it to the end.
+	- Learnings : 
+		- to convert List of int[] to int[][] we use result.toArray(new int[0][]);
 	- Status : Solved
 
 

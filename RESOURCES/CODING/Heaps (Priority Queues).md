@@ -1069,3 +1069,77 @@ Therefore:
 					);
 			  ```
 	- Status : Solved
+- [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/)
+	- Concepts : #LinkedLists #PriorityQueues 
+	- Approach : We maintain a priorityQueue which is minHeap based on the node.val in the heap. At every pop we append the node to the current node and then add its next back to the heap if its not null.
+	- Learnings : 
+		- for the comparator for the heap we use (a,b) -> Integer.compare(a.val, b.val)
+	- Status : Solved
+- [Hand of Straights](https://leetcode.com/problems/hand-of-straights/)
+	- Concepts : #PriorityQueues 
+		- Approach : We maintain a Priority Queue minHeap based on card values, and also keep it as heap of pair (maxVal, size). We only add values to the pq, when the size < groupSize meaning it can accommodate another card. We also sort the input so we get only increasing values and hence the new value would either start a new series or else its the addition to current series.
+	- Learnings : We only need to maintain. the max value of card and size rather than whole series.
+	- Status : Solved.
+- [Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/)
+	- Concepts : #PriorityQueues 
+	- Approach : We keep a min heap of the k largest values we have encountered and insert after polling only if new value is greater than current head of the minHeap. This we maintain the k largest values encountered by us in the minHeap.
+	- Status : Solved
+- [Maximum Sum Combination](https://www.geeksforgeeks.org/problems/maximum-sum-combination/1#)
+	- Concepts : #PriorityQueues #Sorting 
+	- Approach : We sort the arrays and then maintain a maxHeap of a record where it represents the curSum value based on which we sort in descending order along with indexA and indexB. Essentially we consider it be a sort of linked list where we are going through constantly decreasing indices of b for each value of a. and we keep adding it back to the heap till indexB >= 0 this way we maintain all pairs possible.
+	- Learnings :
+		- For all possible pairs, we can use the indices as markers and iterate through them through value generated to get the values appropriately.
+	- Status : Solved
+- [Check if an Array Represents a Min Heap](https://takeuforward.org/practice/dsa/check-if-an-array-represents-a-min-heap-?source=strivers-a2z-dsa-sheet)
+	- Concepts : #Heaps #BinaryTree 
+	- Approach : Use the condition of a balanced binary tree which is full where child node are parent index times 2 + 1 and +2. We use that to check if at any point parent is greater than child, then we return false, or else we keep continuing with true. Also check the limits of child being less than array length.
+	- Status : Solved
+- [Build heap from a given Array](https://takeuforward.org/practice/dsa/build-heap-from-a-given-array)
+	- Concepts : #Heaps #Heapify
+	- Approach :
+		- O(nLog(n)) Approach : We start from index 1, and then try to see every subsequent index as an addition to an existing heap. And hence we do a repeating swap with the parent if the condition parentValue > curValue. Also since its heap, we know that this value would be the min of the two values if its smaller than the parent. Hence the problem works.
+		- O(n) Approach : We do the sift down approach,  cause it reduces the maximum number of swaps. we start from n/2-1 as this is the last parent possible, all other are children nodes. Here we also have to keep checking if the current new parent is still satisfying the condition of the heap, cause it could be larger than its new children.
+	- Learnings :
+		- The last parent node index in an array is n/2 - 1.
+	- Status : Solved
+- [Implement Min Heap](https://takeuforward.org/practice/dsa/implement-min-heap?source=strivers-a2z-dsa-sheet&category=theory-and-implementation&sidebar=0)
+	- Concepts : #Heaps #HeapifyUp #HeapifyDown
+	- Approach : We use an arrayList to store the minHeap and use the logic of fully filled binary tree to calculate children and hence solve the problem. Also when a value is inserted at given index, if the value is bigger than older value then we heapifyDown, or else if its smaller, we heapifyUp.
+	- Learnings : We use the actual bound if left child being present by using 2 x parentSize + 1 < minHeap.size() as this helps the integer truncation and checks if this node has a valid child.
+	- Staus : Solved
+- [Heap Sort](https://takeuforward.org/practice/dsa/heap-sort)
+	- Concepts : #Heaps 
+	- Approach : To sort the array, we essentially maintain a maxHeap, and then  swap the head with last value of the heap, reduce heapSize and then sift down the new head. Because a heap has the logic that the parent is greater than the children, the next greatest values is one of the children of the last head, and hence the swap gets the largest child value to be head then we continue the process.
+	- Learnings :
+		- A heap doesn't necessarily maintain a sorted list and you cant make it maintain one, hence we use the logic of max heap, and then push that element to the end, and keep shrining the size of the heap.
+	- Status : Solved
+- [Nearly Sorted](https://www.geeksforgeeks.org/problems/nearly-sorted-1587115620/1)
+	- Concepts: #PriorityQueues 
+	- Approach : We use a minHeap to keep storing values and when itr is >=k we add arr[index++] = minHeap.poll(). And then we continue this till i< n and after that we keeping puting values to arr[index++] till minHEap is not empty
+	- Learnings:
+		- At each index we add the value first, and then we see if the i >= k, then we poll the value and put it in arr[index++]. This way we are accounting for all k values in that interval.
+	- Status : Solved.
+- [Min Cost to Connect Ropes](https://www.geeksforgeeks.org/problems/minimum-cost-of-ropes-1587115620/1)
+	- Concepts : #PriorityQueues 
+	- Approach : We add all values to a minHeap. and then while minHeap.size() >= 2, we poll two values, and then we add this value to the totalCost and then add it back to minHeap.
+	- Learnings :
+		- We cant just sort cause that solved the problem for first, value but we wont know where to put the value back, and for that the minHeap helps.
+	- Status : Solved
+- [Design Twitter](https://leetcode.com/problems/design-twitter/)
+	- Concepts : #PriorityQueues 
+	- Approach : We create a class called TweetHistory which has a list of userTweets and its itr, and we also have a class Tweet which has timer and postId. The userTweets is a list of Tweet for the particular user, and the timer is a universal timer that keeps track of time. This helps when we want to get the feed, we add the user own tweets and following users tweets into a Priority Queue which then sorts them in descending order of timer for the tweet pointed at by the itr for the TweetHistory. Every time we poll, we add back the value only if Itr value for that Tweet History >= 0 . 
+	- Learnings : 
+		- Add Checks to create a TweetHistory to add to Priority Queue only when the userTweets has size > 0.
+	- Status : Solved
+- [Rank Transform of an Array](https://leetcode.com/problems/rank-transform-of-an-array/)
+	- Concepts : #PriorityQueues 
+	- Approach : We use a map to store the value and all the indices of its occurrence. Then we add the unique values to the priorityQueue which is a minHeap and then we keep polling till its empty and use the map to update the arr values with their ranks using the index map stored in the map.
+	- Status : Solved.
+- [Implement Max Heap](https://takeuforward.org/practice/dsa/implement-max-heap?sidebar=0)
+	- Concepts : #Heaps 
+	- Approach : 
+		- Use a sift up and sift down method to move the values in the heap. The parentIndex is (n-1)/2 and last parent index n/2 - 1. 
+	- Learnings : 
+		- Use left preference for ties. Also for the parent Index for index is (n-1)/2 and the lastParentIndex for heap is n/2 - 1.
+		- Use sift up for O(log(n)) for insertion instead of O(n) using sift down approach.
+	- Status : Solved

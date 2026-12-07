@@ -696,6 +696,7 @@ The goal is:
 	- Approach : 
 		- Memorisation Implementation : I maintain a Hash-Map to for value, index. Since the sequence can use only one value among repeated values, this wont be an issue. However because of this for every index i should see if the lengthSequence > result for this index then i use it to update my result accordingly. I also use a recursive function to update the lengthSequence for the indices by finding the next value is present or not. The memorisation here helps to avoid duplicate work.
 		- Union-Find : So we use a find, that does path compression,  and a union which adds the length sequence of tail to the lengthSequence of the parent. And every time we do that, we compare it to the result to update it. We do need the path Compression, cause it helps to establish and join sections where the current node is the child of another sequence and is about to become parent of a new sequence.
+		- Using Hash Set : We first create a hash-set of the values, and then iterate over the set and see for sequence only if set doesn't contain num-1. And we keep going till set contains i+1 value to see the length of the sequence, and hence we can find the longest length of sequence.
 	- Status : Solved
 - [Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o1/)
 	- Concepts : #HashMaps #Hash-Table #DoublyLinkedList 
