@@ -74,7 +74,17 @@
 	- Learnings : 
 		- to convert List of int[] to int[][] we use result.toArray(new int[0][]);
 	- Status : Solved
-
+- [Minimum Platforms](https://www.geeksforgeeks.org/problems/minimum-platforms-1587115620/1)
+	- Concepts : #Greedy #Two-Pointer 
+	- Approach: 
+		- Heap Approach : We add all the trains arr and departure to a heap as a pair sorted based on arrival and then departure. We then maintain a second heap wchi is sroted based on departure time. We transfer the trains from minHeap to other heap based on if curTrains heap.peek().departure is < the cur.arrival, then the train can go to that platform, or else we assign it a new platform and it to curTrains. The maximum Platform is the max sizer of the curHeap encountered.
+		- Two-Pointer Approach : We sort the two arrays separately. Since dep[i] >= arr[i], we cannot process a departure unless its arrival has also been processed already. So that means till the train arrives, other trains cannot use its departure, hence it works.
+	- Status : Solved
+- [Shortest Job First](https://takeuforward.org/practice/dsa/shortest-job-first?source=strivers-a2z-dsa-sheet&category=scheduling-and-interval-problems&sidebar=0)
+	- Concepts : #Greedy 
+	- Approach : We sort the array so the shortest duration jobs are done first. And then we use a totalWait and wait variable to calculate the wait for a given index, and then add it to total wait. Then we do totalWait/bt.length to get the result.
+	- Learnings : Instead of storing the values, we can just use cumulative variables.
+	- Status : Solved
 
   
 
