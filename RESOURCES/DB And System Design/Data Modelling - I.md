@@ -60,7 +60,7 @@ NoSQL can also be relational
 
 ## Properties of RDBMS
 - Relational Databases represent DB as collection of tables, where each table storing info about something. (Entity or Relationship in term of join table)
-- Every row should be unique. Here id allows to keep them unique and hence primary key needed.
+- Every row should be unique. Here id allows to keep them unique and hence primary key needed. Reason is that this avoid confusion
 - A column should have all values of same data-type. Helps with data integrity
 - All the values for a cell should be atomic.
 	- Atomic : Have single value
