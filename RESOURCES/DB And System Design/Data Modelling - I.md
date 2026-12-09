@@ -53,7 +53,7 @@ Data Structure - organised way to store and retrieve data. (Store data in meanin
 	- Rows are records, columns are fields.
 	- There is a relation between rows and columns.
 	- All relational databases follow ACID properties, but not all ACID properties following databases are relational databases
-	- All relational databases have fixed structure, but not all fixed structure databases are not relational. eg. MongoDB
+	- All relational databases have fixed structure, but not all fixed structure databases are relational. eg. MongoDB
 - **Non-Relational Database** : Data not stored in forms of tables
 	-  Store in form of key-value pair etc.
 NoSQL can also be relational

@@ -85,6 +85,20 @@
 	- Approach : We sort the array so the shortest duration jobs are done first. And then we use a totalWait and wait variable to calculate the wait for a given index, and then add it to total wait. Then we do totalWait/bt.length to get the result.
 	- Learnings : Instead of storing the values, we can just use cumulative variables.
 	- Status : Solved
+- [Job Sequencing Problem](https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1)
+	- Concepts : #Greedy #PriorityQueues 
+	- Approach : We maintain a priorityQueue for all jobs sorted by ascending order of deadline and descending order of profits in case of ties. Then we also a maintain a processed job priorityQueue sorted by profits. This way if we encounter a job which cannot be processed we see if the current cheapest profit job has profit less than the current one, we replace it with the current job to maximise the profit.
+	- Learnings : 
+		- We cant just sort the jobs in the first priorityQueue and use it cause we need to remove a current job for a more profitable one, and hence we need the second priorityQueue. Also since the jobs are sorted by time, then current job dealine >= current number of jobs which we handle to replace by removing one to get the current time < deadline and then processing it.
+		- Also when we want one ascending and other descending, we have to put the reversed part inside another comparator which is reversed, or else the whole thing gets reversed.
+	- Status : Solved
+- [Valid Parenthesis String](https://leetcode.com/problems/valid-parenthesis-string/)
+	- Concepts : #Greedy #Stack 
+	- Approach :
+		- Using Stack : We use two stacks one for open brackets, and one for stars and push the index of them into the stack when encountered. Since the stars should be after the open brackets to balance, we prioritise removing the brackets first. If no brackets are available then we use the stars and if they are also not available, then we return false immediately. After the loop on the strings, we pop see if the star index >= bracketIndex on top of the stack, then we pop both or else it will be imbalanced and we return false.
+	- Learnings : 
+		- We need to keep track of the index cause first star and then ( isnt valid and that can be resolved only with indices.
+	- Status : Solved
 
   
 

@@ -1,0 +1,24 @@
+
+# Introduction
+These are typical solutions for commonly occurring problems faced in software design. They are not plug and play, instead they provide a blueprint for you to adopt and mould according to your need.
+They are of three types based on their intent or purpose
+- Creational Patterns : They provide object creation mechanism that increase flexibility and reuse of existing code.
+- Structural Patterns : They explain how to assemble objects and classes into larger structures while keeping these structures flexible and efficient.
+- Behavioural Patterns : They take care of effective communication and assignment of responsibilities between objects.
+
+## Principles to aim for
+- Encapsulate what changes, this isolates what needs to be changes and keeps the rest of the code stable
+- Program to an interface rather than a concrete implementation, this provides extensibility and also reduces tight coupling with concrete classes.
+- Prefer Composition over Inheritance because of
+	- Fragile Base Case Problem : 
+		- If something is changed in the super class, all subclasses have to deal with it
+	- Rigidity : 
+		- All subclasses are forced to implement the super class contracts.
+	- Inflexibility : 
+		- Also object implementation cannot be changed at runtime, its decided at compile time, and hence gives rigidity to the code. 
+- SOLID principles
+- DRY, KISS, YAGNI, and Law of Demeter
+
+# Creational Design Patterns
+## Factory Design Pattern
+If we have different kinds of products that achieve the same goal through different means, we use the factory method. We create a product interface which has concrete implementations which are the different products which achieve the goal through different means. Then we have a creator abstract class that does some job, and then we have concrete creator classes which create the concrete products and use the product interface which is returned back to the creator class which then does the job via the product interface, this way we are programming to an interface using DIP to provide extensibility and lower the coupling. It also promotes OCP as our functionality depends on the product which in future if we have a new one, we just change the implementation in the class by overriding it and then we have have maintain the same workflow cause the orchestrating code appropriately calls then new concreteFactory which generates the new product and then uses its implementation.

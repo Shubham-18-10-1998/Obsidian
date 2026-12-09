@@ -72,7 +72,7 @@ They are all cross related.
 	- Car -> Engine -> Cylinder
 		- Here Car shouldn't interact with cylinder directly 
 		- Hence it should interact with engine, Engine should interact with cylinder.
-		- Reason : Cause later then if cylinder stops dependence on cylinder, our code will have to change
+		- Reason : Cause later then if engine stops dependence on cylinder, our code will have to change
 - Prefer Composition over Inheritance (Behavioural Design Pattern : Strategy Design Pattern)
 	- Rigidity : 
 		- Parent has functionality. Then all children have to implement it or utilise it.
