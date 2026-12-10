@@ -13,9 +13,11 @@ Organise the data in a structure such that it is easy to understand and process.
 Any object that exist in the real world
 - Virtual : eg. Order
 - Real : eg. Product
+(rows in the RDB)
 
 ## Entity Type
 Collection of Entities
+(Table Name)
 
 ## Attribute
 Properties or behavors that define the entity
@@ -30,7 +32,7 @@ Properties or behavors that define the entity
 		- Landmark
 - Single Valued : Eg. roll number
 - Multi Valued : Eg. email (primary, secondary)
-- Derived Attributes : 
+- Derived Attributes : Eg. for Age we can use Date of Birth and then subtract that from Current time to get age, So this derived
 
 
 Question : One can buy 1kg onion @ 10 and one kg potato @ 20 and the stock for onion is 20kg and 30kg potato
@@ -58,7 +60,7 @@ Note : Can have redundant values (which don't uniquely identify) also in it.
 
 ## Candidate Key
 No redundancy in helping to identify uniquely (Can be composite)
-eg. st_id, roll_no, name, email, DOB
+eg. st_id, roll_no, email,
 
 Super Key is Super set of candidates key, and candidate keys is super set of primary key.
 
