@@ -96,8 +96,14 @@
 	- Concepts : #Greedy #Stack 
 	- Approach :
 		- Using Stack : We use two stacks one for open brackets, and one for stars and push the index of them into the stack when encountered. Since the stars should be after the open brackets to balance, we prioritise removing the brackets first. If no brackets are available then we use the stars and if they are also not available, then we return false immediately. After the loop on the strings, we pop see if the star index >= bracketIndex on top of the stack, then we pop both or else it will be imbalanced and we return false.
+		- Using range of possibility : We maintain a minimumOpen and maximumOpen counter which represents the maximumOpens where if a star is encountered i treat it as a ( and for minimumOpen is treat as a ). For ( both counts increase and for a ) both counts decrease. minimumOpen is represented by Math.max(0, minimumOpen-1) where reduced cause it signifies changing a previous ) to a blank or an open one. Now if it anytime maximumOpen < 0 then we return false, cause then a balance isn't possible. And for a validString, minimumOpen == 0
 	- Learnings : 
 		- We need to keep track of the index cause first star and then ( isnt valid and that can be resolved only with indices.
+	- Status : Solved
+-  [Candy](https://leetcode.com/problems/candy/)
+	- Concepts : #Greedy #PriorityQueues #Maps 
+	- Approach : 
+		- O(nLog(n)) : We create a map of index,Node and minHeap or Nodes based on the rating. Then we process the nodes from the minHeap and accordingly allot the candies to the current if its rating is more than the neighbours. We get the updates nodes by putting them into map when candies are upgraded and using them when we evaluate the current Node. Since all nodes are sorted one rating, a current node is its getting upgraded based on older nodes with lower rating, then they already have their final value for candies, and hence we can use it. Finally we iterate the map to add the number of candies.
 	- Status : Solved
 
   
