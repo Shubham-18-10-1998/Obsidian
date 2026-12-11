@@ -70,3 +70,8 @@ Characteristics -
 	- Optimal Approach : Use two-Pointer, one to mark the end of 0 zone and one to mark the start of 2 zone. If you encounter a 0, swap nums[ptr] with nums[++ptr_0] and if ptr <= ptr_0, then we make it as ptr_0+1, this happens, when the value originally there was also a 0 (that is 0 is already in right place). When nums[ptr] == 2, then swap with nums[--ptr_2] and check if ptr >= ptr_2 then we can break as all are in right place now.
 	- Learnings : We dont need to check ptr <= ptr_0 instead in that code black we always do ptr++, cause the swapped value can only be 1 or 0 either case its okay because ptr_0 will either eventually handle it, or 1 is in right place.
 	- Status : Solved
+-  [Maximum Points You Can Obtain from Cards](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/)
+	- Concepts : #Two-Pointers #PrefixSum #SuffixSum
+	- Approach : 
+		- O(n) time complexity and O(n) space : We use a prefixSum array and a suffixSum array to store the values. Then as all possible combinations are ranking  for k left cards and n-k right cards, we use a loop to calculate those possibilities and also all left and all right values. We store the maximum in the sum value and return it.
+	- Status : Solved

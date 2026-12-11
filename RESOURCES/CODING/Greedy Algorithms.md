@@ -104,6 +104,7 @@
 	- Concepts : #Greedy #PriorityQueues #Maps 
 	- Approach : 
 		- O(nLog(n)) : We create a map of index,Node and minHeap or Nodes based on the rating. Then we process the nodes from the minHeap and accordingly allot the candies to the current if its rating is more than the neighbours. We get the updates nodes by putting them into map when candies are upgraded and using them when we evaluate the current Node. Since all nodes are sorted one rating, a current node is its getting upgraded based on older nodes with lower rating, then they already have their final value for candies, and hence we can use it. Finally we iterate the map to add the number of candies.
+		- O(n) approach : We first do a right pass where we try allocating candies based on left neighbour, if ratings[i+1] > ratings[i], then candies[i+1] = candies[i] + 1. Now we do a left pass based on right neighbour, where we see if ratings[i-1] > ratings[i], then candies[i-1] = Math.max(candies[i-1], candies[i]+1). This satisfies if you had previously given more candies already to satisfy left Neighbour condition than currently needed for current pass based on right Neighbour.
 	- Status : Solved
 
   
