@@ -60,7 +60,7 @@ Note : Can have redundant values (which don't uniquely identify) also in it.
 
 ## Candidate Key
 No redundancy in helping to identify uniquely (Can be composite)
-eg. st_id, roll_no, email,
+eg. st_id OR roll_no OR email,
 
 Super Key is Super set of candidates key, and candidate keys is super set of primary key.
 
@@ -86,6 +86,7 @@ Primary Key
 - Should be
 	- fast to sort on
 	- smaller in size (to optimise index reorder)
+	- not get changed
 
 
 ## Composite Key
