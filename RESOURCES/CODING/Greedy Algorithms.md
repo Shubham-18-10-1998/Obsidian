@@ -106,7 +106,12 @@
 		- O(nLog(n)) : We create a map of index,Node and minHeap or Nodes based on the rating. Then we process the nodes from the minHeap and accordingly allot the candies to the current if its rating is more than the neighbours. We get the updates nodes by putting them into map when candies are upgraded and using them when we evaluate the current Node. Since all nodes are sorted one rating, a current node is its getting upgraded based on older nodes with lower rating, then they already have their final value for candies, and hence we can use it. Finally we iterate the map to add the number of candies.
 		- O(n) approach : We first do a right pass where we try allocating candies based on left neighbour, if ratings[i+1] > ratings[i], then candies[i+1] = candies[i] + 1. Now we do a left pass based on right neighbour, where we see if ratings[i-1] > ratings[i], then candies[i-1] = Math.max(candies[i-1], candies[i]+1). This satisfies if you had previously given more candies already to satisfy left Neighbour condition than currently needed for current pass based on right Neighbour.
 	- Status : Solved
-
+-  [Gas Station](https://leetcode.com/problems/gas-station/)
+	- Concepts : #Arrays #Greedy 
+	- Approach : 
+		- Using the skipping if we have already calculated values : So we start at every index, we reach how far from it we can reach. If i am able to cover say stations equal to count, then we can skip i to count directly because starting at any intermediate also wont be able to complete the journey cause we already started at fuel >= 0 for them, and hence starting at 0 is useless. We then see if count == n, then we return i, or else we increase i to count+1, and since we are inside a while loop for i, the conditions i < n to see if any starting point is valid.
+		- Optimal Approach Single pass : We use a single loop and for it we calculate the totalGas which is the cumulative of all margins and currentGas which is is showing how much the current run has. If current Gas < 0 , startIndex. = i+1 and then totalGas has reached a new minimum.
+	- Status : Solved
   
 
   
