@@ -59,10 +59,15 @@ Problems-
 	- Learning: The window size is alway moved to increase.Because there are 2 possibilities, if the one added element, which gets it over the limit, causes the one element to be eliminated, and then this is the same window size as before, so we can optimise by moving forward for a larger one. The other is many elements are removed to get k back to equal condition, and then we move on to increase anyway.
 		- When using set, made mistake of removing element when duplicate found from set but not re-adding. Instead don't remove itself.
 - [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters)
+	- Concepts : #SlidingWindow #Two-Pointers 
+	- Approach : We use the leftPtr to signify the start and right ptr to signify the end of the window, and then we calculate the length of the candidate as left-right+1. The set contains the values in the window, if the set contains the value we keep eliminating values from leftPtr from the set till either value isnt removed or leftPtr == rightPtr. and then we add the value of rightPtr and increase it
 	- Learning: Be careful about what represents what and you are checking count of what in map! Another approach would be to compare the window size to the map size to realise about existence of duplicates! 
 	- Status : Solved
 - [Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/)
+	- Concepts : #Two-Pointers #SlidingWindow 
+	- Approach : We maintain a map to keep track of fruitTypes along with their lastIndex. When the set size is 2, and we encounter a new value, we remove the basket with lower lastIndex to maximise the length of possible window and add the new one in.
 	- Learning: Used a different variable for count, however, we can also use j-i+1 , which is the window size to reflect the count value.
+	- Staus : Solved
 - [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
 	- Learning: Because of it being a min size window question, you have to work on reducing the window size by moving i forward to see if the condition is still getting satisfied. Also consider where i and j are at the end of iterations and how that will affect the window sizes.
 - [Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/)
@@ -77,6 +82,13 @@ Problems-
 		- Also can make faster by maintaining array of size 26 to make retrieval faster.
 		- Don't need to update maxFreq while shrinking window, as we don't need to check all valid answers in all windows, we only need max. And for a longer max the maxFreq will have to be greater to satisfy the inequality.
 - [Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/)
+	- Concepts : #Two-Pointers #SlidingWindow 
+	- Approach : We use a left ptr to maintain maintain the start and rightPtr to maintain the right end of the window. When we encounter a zero if zeroCounter == k, then we try eliminating the first 0 encountered to signify the new start of the window which now has this new 0. if zero counter < k then we just increase the window to include it and same for 1. And in the increase window we calculate the length to see if its a new maximum.
 	- Learning : The question is equivalent to max subarray with max k 0s.
+	- Status : Solved
 - [Length of Last Word](https://leetcode.com/problems/length-of-last-word/)
 	- Learning : To include the case of ending string with collection of spaces, keep track of previous valid word. Also since it was substring, used sliding window concept.
+- [Longest Substring With At Most K Distinct Characters](https://takeuforward.org/practice/dsa/longest-substring-with-at-most-k-distinct-characters?sidebar=0)
+	- Concepts : #Two-Pointers #SlidingWindow 
+	- Approach : We use a sliding window along with a map to maintain char, lastIndex. When we encounter a new value and map is at limit, we remove the value with lowest index to maximise the window size, and then we add the new value.
+	- Status : Solved

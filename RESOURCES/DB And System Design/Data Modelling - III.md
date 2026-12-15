@@ -15,8 +15,10 @@ Note : in heavily distrubuted systems, creating FK is discouraged because of pro
 ## Cascade
 if i delete entry in one table, what happens to other tables which reference this table.
 - Has options like
-	- Delete
-	- Update
+	- Delete : When this entry deleted, all entries referring this entry are also deleted
+	- Update : what to do when the current entry has been updated.
+- Cascading propagates from parent to child. for example customer is referenced in orders table then parent is customer and child is orders, then cascade will happen when we change the customer id in customer table and then be propagated to child table, however if we change the customer id in orders table, then its just changed there and no cascading happens.
+	- Caveat to update in orders table, we cant update the customer id to a value that doesn't exist in the parent table as that destroys referential integrity
 
 
 # Normalisation
@@ -30,6 +32,8 @@ One attribute can help us identify others -> then its dependent on those attribu
 
 student_id --> student_name but not vice-versa.
 Hence here student name dependent is student_id. But we call it, student_id determines student_name
+
+Note : a functional dependency doesn't have to uniquely identify the whole row, it can just identify uniquely another attribute
 
 stud_id | stud_name | crs_id | crs_name | instr_id | instr_name | office_hrs 
 1            | alice            | 1, 2.      | AI, CSE | 1, 2.  | i1, i2 

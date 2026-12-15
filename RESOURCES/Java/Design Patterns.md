@@ -25,3 +25,9 @@ If we have different kinds of products that achieve the same goal through differ
 
 ## Abstract Factory Design Pattern
 So here we use it to create a family of products that are supposed to be together. Example we want DARK UI with dark button and dark screen and LIGHT UI with light buttons and light screens. Hence we create an interface for each of the product types, and then concrete products implementing these products. We Also create A Factory Abstract class which creates this product interfaces. However the concrete Factory produce the related products together. This way the client just interacts with the factory, which is instantiated via the parameters, and then it uses the products via the interface to do the functioning, and also since the Concrete factories construct related products they are all together ensured.
+
+## Builder Design Pattern
+So  here we delegate the task of creating complicated objects to the Builder class. This prevents use of telescoping constructor which means defining constructor with different versions of parameters. The builder class has all the same parameters and the director makes the builder set its parameters as needed and then the object is created as an immutable one where the parameters contains values assigned to the builder at time of construction. The director can also be made to store some configs that are commonly used so it uses the builder to create those repeatedly. 
+
+## Prototype Design Pattern
+Here when we have complicated project, we use a prototype design pattern to create a deep copy and then use that version for our task. This way we ease the process of recreating a copy of the complicated object. The object itself handles its copying logic.

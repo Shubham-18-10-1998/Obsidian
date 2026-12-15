@@ -74,4 +74,5 @@ Characteristics -
 	- Concepts : #Two-Pointers #PrefixSum #SuffixSum
 	- Approach : 
 		- O(n) time complexity and O(n) space : We use a prefixSum array and a suffixSum array to store the values. Then as all possible combinations are ranking  for k left cards and n-k right cards, we use a loop to calculate those possibilities and also all left and all right values. We store the maximum in the sum value and return it.
+		- O(k) time Complexity, O(1) space : We essentially do the same thing as above but what we optimise it initially we take all cards from left, and then we iterate the possibilities of choosing right cards and increasing them 1 by 1. That we cover all possibilities and see what leads to the maximum value.
 	- Status : Solved
