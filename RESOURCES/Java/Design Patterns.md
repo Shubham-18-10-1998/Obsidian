@@ -21,22 +21,44 @@ They are of three types based on their intent or purpose
 
 # Creational Design Patterns
 ## Factory Design Pattern
+- Provides an interface for creating objects in a superclass, but allows subclasses to alter the type of objects that will be created
 If we have different kinds of products that achieve the same goal through different means, we use the factory method. We create a product interface which has concrete implementations which are the different products which achieve the goal through different means. Then we have a creator abstract class that does some job, and then we have concrete creator classes which create the concrete products and use the product interface which is returned back to the creator class which then does the job via the product interface, this way we are programming to an interface using DIP to provide extensibility and lower the coupling. It also promotes OCP as our functionality depends on the product which in future if we have a new one, we just change the implementation in the class by overriding it and then we have have maintain the same workflow cause the orchestrating code appropriately calls then new concreteFactory which generates the new product and then uses its implementation.
 
 ## Abstract Factory Design Pattern
+- Lets one produce families of related objects without specifying their concrete classes.
 So here we use it to create a family of products that are supposed to be together. Example we want DARK UI with dark button and dark screen and LIGHT UI with light buttons and light screens. Hence we create an interface for each of the product types, and then concrete products implementing these products. We Also create A Factory Abstract class which creates this product interfaces. However the concrete Factory produce the related products together. This way the client just interacts with the factory, which is instantiated via the parameters, and then it uses the products via the interface to do the functioning, and also since the Concrete factories construct related products they are all together ensured.
 
 ## Builder Design Pattern
+- Lets one construct complex objects step by step. The pattern allows you to produce different types and representations of an object using the same construction code.
 So  here we delegate the task of creating complicated objects to the Builder class. This prevents use of telescoping constructor which means defining constructor with different versions of parameters. The builder class has all the same parameters and the director makes the builder set its parameters as needed and then the object is created as an immutable one where the parameters contains values assigned to the builder at time of construction. The director can also be made to store some configs that are commonly used so it uses the builder to create those repeatedly. 
 
 ## Prototype Design Pattern
+- Lets you copy existing objects without making code dependent on their classes.
 Here when we have complicated project, we use a prototype design pattern to create a deep copy and then use that version for our task. This way we ease the process of recreating a copy of the complicated object. The object itself handles its copying logic.
-
+- Learnings : 
+	- Generic Method
+		- ```
+		  public static <T> T duplicate(Prototype<T> prototype) {
+			    return prototype.deepCopy();
+		  }
+		  ```
+	- Generic Class 
+		-  ```
+		  class Box<T> {
+		    public T getValue() { ... }
+		  }
+		  ```
 ## Singleton Design Pattern
+- Lets you ensure that a class has one instance, while providing a global access point to this instance
 Here we use ti when we want to have only one instance of a class object which is accessible everywhere such a database connection manager. So we give it a private constructor so it cant be created else where and also the fact that getInstance checks if if the instance is null , then it creates it, or else the same instance is returned. 
 - However if we use the isNull approach its not thread safe, and we could either use synchronised for the method which puts a class lock and hence then only one thread can access it at a time, and then we don't run into the thread race issue. This method of initialisation is know as "LAZY INITIALISATION"
 - Or else we can keep the instance inside another class holder which is static and has a final static instance of the class which is instantiated. Since java ensures thread safety for class initialisation, we dont run into that issue here. This method of having an instance at class level which is initialised is called "EAGER INITIALISATION"
+- Learnings : 
+	- When creating a copy of mutable objects just as Map or list use Map.copOf(map) or List.copyOf(list) to get their immutable versions. 
 
+# Structural Desing Patterns
+Structural Design Patterns explain how to assemble objects and classes into a larger structure, while keeping those structures flexible and efficient.
 
-Learnings : 
-- When creating a copy of mutabel objects jsut as Map or list use Map.copOf(map) or List.copyOf(list) to get their immutable versions. 
+## Adapter Design Pattern
+- Allows two incompatible interfaces to interact
+- So basically what we do is whatever the client needs, that method we define in an interface, and make our adapter implement that interface, And also have an instance of the adaptee, where what we do is e get the incompatible data from the adoptee convert it to the required form by the client and then return it. This way the client feels its always interacting with only compatible services via the interface of the client interface, which serves as DIP where we interact with interface instead of depending on a concrete implementation
