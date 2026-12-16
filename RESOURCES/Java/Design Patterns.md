@@ -31,3 +31,12 @@ So  here we delegate the task of creating complicated objects to the Builder cla
 
 ## Prototype Design Pattern
 Here when we have complicated project, we use a prototype design pattern to create a deep copy and then use that version for our task. This way we ease the process of recreating a copy of the complicated object. The object itself handles its copying logic.
+
+## Singleton Design Pattern
+Here we use ti when we want to have only one instance of a class object which is accessible everywhere such a database connection manager. So we give it a private constructor so it cant be created else where and also the fact that getInstance checks if if the instance is null , then it creates it, or else the same instance is returned. 
+- However if we use the isNull approach its not thread safe, and we could either use synchronised for the method which puts a class lock and hence then only one thread can access it at a time, and then we don't run into the thread race issue. This method of initialisation is know as "LAZY INITIALISATION"
+- Or else we can keep the instance inside another class holder which is static and has a final static instance of the class which is instantiated. Since java ensures thread safety for class initialisation, we dont run into that issue here. This method of having an instance at class level which is initialised is called "EAGER INITIALISATION"
+
+
+Learnings : 
+- When creating a copy of mutabel objects jsut as Map or list use Map.copOf(map) or List.copyOf(list) to get their immutable versions. 

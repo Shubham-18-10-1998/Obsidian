@@ -46,10 +46,13 @@ Each column can have only one value. (No multivalued data in any col)
 
 ### Why 1NF ?
 Lets say each student takes also CS3
-In non-normalised 1st we have to cs1, cs2 -> cs1, cs2, cs3
-But in non-normalised, we have to create n new rows.
+In non-normalised 1st we have to cs1, cs2 -> cs1, cs2, cs3 
+But in normalised, we have to create n new rows.
+Not much gain in time complexity because even in 1NF we have to create n new entries. However in non-normalised form the query will be complex.
 
 If we ignore read-patterns 
+
+Write pattern : Create, Update and Delete
 
 - Instagram : followers list so we have a list of followers
 	- u1 -> {u2, u3, u4...}
@@ -85,8 +88,8 @@ Inconsistency / Errors at large caused by poor schema design
 (Data redundancy) .This makes write operations problematic, 
 
 ### Insert Analomies
-- We insert power B1 but no student and instructor alloted
-	- there we get null null and count will be one.
+- We insert course : power B1 but no student and instructor allotted
+	- there we get null null and count will be one
 
 ### Update Analomily
 Employee working for multiple clients where salry is same, and its like

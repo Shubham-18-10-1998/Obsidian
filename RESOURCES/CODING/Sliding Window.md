@@ -76,11 +76,15 @@ Problems-
 	- Initial Approach : Used sum to calculate length, and if zero encountered, then reset sum. Maximum sum is equal to longest sub array of consecutive 1s.
 	- Learning: Since it has all characteristics of sliding window, used that approach. Condition is max Length of sub-array.
 - [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/)
-	- Initial Approach : Tried using PriorityQueue for retrieval, for maxFreq and maxFreq char.
+	- Approach : 
+		- We maintain a int[] which functions as freq. map, and everyTime we try to see if we are exceeding the bufer, For buffer the way is to use rightPtr - leftPtr + 1 - maxFreq to see buffer. if it exceeds the limit then we elimiate from left till we are within buffer limit.
 	- Learnings : 
 		- Not needed Priority Queue as O(26n) is O(n). So can just use an int to maintain maxFreq. 
 		- Also can make faster by maintaining array of size 26 to make retrieval faster.
 		- Don't need to update maxFreq while shrinking window, as we don't need to check all valid answers in all windows, we only need max. And for a longer max the maxFreq will have to be greater to satisfy the inequality.
+		- Maintaining a freqBucket helps me maintain how many values have a given freq, and that way if the current value freq decreses, it goes to the new bucket, and then we can use it. When freq decreases, we use the bucket to see how many values have to decide wether to change it or not.
+		- We can use map.merge(key, 1, Integer:sum) if we want to instantiate value 1 or use integer sum to increase value	
+	- Status : Solved
 - [Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/)
 	- Concepts : #Two-Pointers #SlidingWindow 
 	- Approach : We use a left ptr to maintain maintain the start and rightPtr to maintain the right end of the window. When we encounter a zero if zeroCounter == k, then we try eliminating the first 0 encountered to signify the new start of the window which now has this new 0. if zero counter < k then we just increase the window to include it and same for 1. And in the increase window we calculate the length to see if its a new maximum.
@@ -91,4 +95,8 @@ Problems-
 - [Longest Substring With At Most K Distinct Characters](https://takeuforward.org/practice/dsa/longest-substring-with-at-most-k-distinct-characters?sidebar=0)
 	- Concepts : #Two-Pointers #SlidingWindow 
 	- Approach : We use a sliding window along with a map to maintain char, lastIndex. When we encounter a new value and map is at limit, we remove the value with lowest index to maximise the window size, and then we add the new value.
+	- Learnings : 
+		- To maintain a map which maintains value will insertion order we use 
+		-  `` LinkedHashMap<Character, Integer> map = new LinkedHashMap<>(k, 0.75f, true); `` 
+		- This ensures that we have access order is maintained where last access put it at the end. And because for this we need to suplly all the values to instantiate we use it, Here k is the intialSize, 0.75f is the loadFactor which triggers re sizing and true makes it order by access 
 	- Status : Solved
