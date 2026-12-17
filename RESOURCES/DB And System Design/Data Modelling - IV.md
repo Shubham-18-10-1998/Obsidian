@@ -11,9 +11,11 @@ stud_id | stud_name | crs_id | crs_name | instr_id | instr_name | office_hrs
 1 Alice 1 AI 1 i1
 1 Alice 2 CSE 2 i2
 
+Props up when there is a composite primary key.
+
 - Stud_id + Course_id -> Pk
 	- Course name can be derived from just course_id 
-	- If any non-key attribute can be derived from proper subset of primary key, then its a partial dependency.
+	- **If any non-key attribute can be derived from proper subset of primary key, then its a partial dependency.**
 	- Problems :
 		- Duplication happens
 		- Inconsistency Risk

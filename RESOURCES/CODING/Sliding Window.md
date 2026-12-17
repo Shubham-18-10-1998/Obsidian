@@ -68,8 +68,6 @@ Problems-
 	- Approach : We maintain a map to keep track of fruitTypes along with their lastIndex. When the set size is 2, and we encounter a new value, we remove the basket with lower lastIndex to maximise the length of possible window and add the new one in.
 	- Learning: Used a different variable for count, however, we can also use j-i+1 , which is the window size to reflect the count value.
 	- Staus : Solved
-- [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
-	- Learning: Because of it being a min size window question, you have to work on reducing the window size by moving i forward to see if the condition is still getting satisfied. Also consider where i and j are at the end of iterations and how that will affect the window sizes.
 - [Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/)
 	- Learnings : TypeCasting slows down the code, try avoiding wherever possible to accelerate the code.
 - [Max Consecutive Ones](https://leetcode.com/problems/max-consecutive-ones/)
@@ -94,9 +92,17 @@ Problems-
 	- Learning : To include the case of ending string with collection of spaces, keep track of previous valid word. Also since it was substring, used sliding window concept.
 - [Longest Substring With At Most K Distinct Characters](https://takeuforward.org/practice/dsa/longest-substring-with-at-most-k-distinct-characters?sidebar=0)
 	- Concepts : #Two-Pointers #SlidingWindow 
-	- Approach : We use a sliding window along with a map to maintain char, lastIndex. When we encounter a new value and map is at limit, we remove the value with lowest index to maximise the window size, and then we add the new value.
+	- Approach : 
+		- We use a sliding window along with a map to maintain char, lastIndex. When we encounter a new value and map is at limit, we remove the value with lowest index to maximise the window size, and then we add the new value.
+		- Optimal Approach : We don't need to decrease the maxFreq, because the window will increase till we have maxFreq + k < rightPtr - leftPtr, but after that it cant increase more. The only way for it to increase is when we encounter a new maxFreq which will be valid for the window, and hence the new answer will also be valid.
 	- Learnings : 
 		- To maintain a map which maintains value will insertion order we use 
 		-  `` LinkedHashMap<Character, Integer> map = new LinkedHashMap<>(k, 0.75f, true); `` 
 		- This ensures that we have access order is maintained where last access put it at the end. And because for this we need to suplly all the values to instantiate we use it, Here k is the intialSize, 0.75f is the loadFactor which triggers re sizing and true makes it order by access 
+	- Status : Solved
+- [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
+	- Concepts : #Strings #SlidingWindow #Two-Pointers 
+	- Approach : So first we generate a map for the values in t. and the total value counter in it is t.length(). Then when we iterate over s, we maintain values for tMap when encountered. If value is there we reduce the value, but we reduce tCounter only till the value becomes = and then we dont reduce the count because these values are surplus, but we reduce the map values to keep track of how many surplus values are there during shrinking. Then when we get the tCounter == 0, we start shrinking the window to see if surplus of previous characters were encountered and do this till tCounter == 0.
+	- Leanrings :
+		- s.substring(start_index, endIndex exclusive)
 	- Status : Solved
