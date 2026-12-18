@@ -93,6 +93,9 @@ Partial Transactions are automatically rolled back.
 - Partial commits in the transaction. So everything before a checkpint are commited but after that are reversed.
 - In transaction end is the commit
 
+### Learnings 
+- A ROLLBACK basically undoes all uncommitted changes, where as Rollback savePointId does a roll back to the state of the savePoint
+
 
 
 

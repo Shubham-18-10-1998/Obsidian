@@ -56,7 +56,7 @@ This note talks about ACID properties
 
 	### How DB ensures once transaction is committed, it persists?
 	- They store the data in secondary memory like hard disk or SSD
-	- Write Ahead Logs (WAL): Logging Operations in DB sequentially
+	- **Write Ahead Logs (WAL)**: Logging Operations in DB sequentially
 		- This is a table in the database.
 		- Its **Append Only** (No update)
 		- Used in DB writes operation (CUD operations)
@@ -69,10 +69,13 @@ This note talks about ACID properties
 					- Then also adds entry -> Update | Student_name | C16
 					- Then in main Db file update happens.
 		- There is something called "checkpoint" -> tells the DB what all operations logged in WAL were executed. 
+		- WAL cheaper operation as append only
 		- DB executes operations there after.
 		- Operations are atomic, can't lose mid operation. 
 		- WAL are recurrently deleted.
+		- WAL is maintained for for the whole DB
 		- Select query is combination of DB table and WAL. Once we do commit, only then added to DB table.
+		- For DB recovery after crash, we use the WAL to help recover. but manual process.
 		- Rollback -> The check-point is skipped to the point currently in case of roll back, so that those intermediate operations are not committed into the main DB table.
 		- Note : Writes to main tables only when commit is encountered.
 			- Caveat : Every single query is auto-wrapped in a transaction.
@@ -125,3 +128,6 @@ This note talks about ACID properties
 	### Why do we need WAL?
 	- Append only, so faster, not much latency
 	- Helps in transactions
+
+eg of WAL working : 
+[[InnoDB Buffer Pool and Dirty Pages]]
