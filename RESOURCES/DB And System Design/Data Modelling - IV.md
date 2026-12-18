@@ -45,16 +45,25 @@ We need a join table only when there is many-many. If there is many-one relation
 
 # Third Normal Form (3NF)
 
+Formal Defintion :
+For every non-trivial functional dependency `X → Y`, where Y is a single attribute, at least one of these conditions must hold:
+
+- X is a superkey.
+- Y is a prime attribute (part of at least one candidate key).
+
 1. Transitive dependency shouldn't be there in the same table.
 2. A non key attribute should not help determine an attribute
 	- Eg. instr_id helps to determine instr_name 
 If you have a non-key attribute determining another non-key attribute, then along with the primar key, they will form a transitive dependency. This is the issue.
 
 ## Transitive Dependency 
-a -> b -> c ( a determines b OR b dependent on a)
+a -> b  && b -> c ( a determines b OR b dependent on a)
 then a->c Given b !-> a
 
 Eg. Employee_id -> Dept_id  (many to one) QUESTION in the END
+
+Leanings : 
+- Functional dependency means a value can have uniquely another value now two different values can also produce the same value, however same value not allowed to produce two different values like mathematical functions
 
 
 # ACID Property

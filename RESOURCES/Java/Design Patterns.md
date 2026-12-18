@@ -62,3 +62,17 @@ Structural Design Patterns explain how to assemble objects and classes into a la
 ## Adapter Design Pattern
 - Allows two incompatible interfaces to interact
 - So basically what we do is whatever the client needs, that method we define in an interface, and make our adapter implement that interface, And also have an instance of the adaptee, where what we do is e get the incompatible data from the adoptee convert it to the required form by the client and then return it. This way the client feels its always interacting with only compatible services via the interface of the client interface, which serves as DIP where we interact with interface instead of depending on a concrete implementation
+
+##  Bridge Design Pattern
+- **Bridge** is a structural design pattern that lets you split a large class or a set of closely related classes into two separate hierarchies—abstraction and implementation—which can be developed independently of each other.
+- So basically the reasoning here is that we want to make the orthogonal scopes of development independent where the abstraction can grow independently and not create an exponential net of variation classes. We use the composition of implementation in the interface form to allow them to use the implementation via an abstraction form to avoid direct coupling.
+
+NOTE : Difference between Adapter and Bridge since they both use composition of the implementation is that Adapter allows to incompatible interfaces to work together whereas here we are trying to allow the things (abstraction and implementation) to grow independently so the goal they are trying to achieve is different despite having a common route to achieve it.
+
+## Composite Design Pattern
+- **Composite** is a structural design pattern that lets you compose objects into tree structures and then work with these structures as if they were individual objects.
+- So this design pattern is used when the logic of the application has a tree structure eg. boxes and products where a box can contain other boxes as well OR file and directory. Now suppose we wanted the size of it, it would be difficult to see what is what and then calculate. So what we do is create a common interface for both which has their common functionality say here getPrice(). The containers have a collection of this interface and they delegate the getPrice() to their contents. This way the tree is iterated without having to know how its working. The lead nodes define their functions and calculate it, and the containers keep delegating it till they get response from all the leaves and then they return the answer. This way we programme to an interface to reduce coupling and cover the tree like structure.
+- The tradeOff here is that the interfaces may be incompatible or might become to general to understand what they really do. Also this support extension when they new capability supports the existing functionalities.
+
+Learnings : 
+A class instance can access private fields or methods of another object if its an instance of the same class.

@@ -106,3 +106,9 @@ Problems-
 	- Leanrings :
 		- s.substring(start_index, endIndex exclusive)
 	- Status : Solved
+- [Minimum Window Subsequence](https://leetcode.com/problems/minimum-window-subsequence/)
+	- Concepts : #Two-Pointers #SlidingWindow 
+	- Approach : We use a rightPtr to iterate over s1 and s2Ptr to iterate over s2, whenever we match char at right and s2Ptr, we increase s2Ptr till we cover the length of s2. Now we have a valid window, so from here we start the reverse matching to see the index of starting point for result by starting revS2Ptr at s2.length()-1 and itr at rightPtr. Now this is gives us the smallest solution window in existing window. Then for restarting we find the next occurrence of s2.charAt(0), to restart from to take care of overlaps.
+	- Leanrings : 
+		- Initially i directly discarded the used window but you should consider that its also possible that the windows overlap.
+	- Status : Solved
